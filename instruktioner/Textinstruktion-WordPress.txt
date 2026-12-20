@@ -9,6 +9,12 @@ VÄLJ RÄTT FORMAT
 - Tre snabba för Dagensrapport (DR) → Format 4. DR har ett eget format med andra taggar.
 - Lokalpolitiker (LP): Reportage → Format 1, Tre snabba → Format 2 (rubrik "Tre snabba med …"), Debatt och Krönika → Format 3. Utelämna [KATEGORI] för LP – formatet väljs i publiceringsverktyget.
 - Är det oklart vilken sajt eller vilket format texten ska till: FRÅGA innan du skriver.
+- Är det oklart vem som är skribent: FRÅGA. Gissa aldrig.
+
+HITTA ALDRIG PÅ
+----------------
+- Gissa aldrig namn, titel, parti, kommun, bolag eller siffror. Det som saknas i underlaget skriver du som [SAKNAS] på den plats där uppgiften ska stå, t.ex. "Tre snabba med [SAKNAS], ordförande i vård- och omsorgsnämnden (S) i Karlstad".
+- Har du hämtat en uppgift från en annan källa än underlaget: skriv det i en kort kommentar FÖRE den taggade texten, inte i taggarna.
 
 VIKTIGT OM FORMATERING
 -----------------------
@@ -64,8 +70,8 @@ Skriv svaret här.
 
 Skriv svaret här.
 
-[BILD] Identifiera vilket bolag som är avsändare av nyheten och skriv första ordet i bolagsnamnet, lowercase, med .jpg. Exempel: "Volvo Lastvagnar meddelar..." → volvo.jpg, "Resona rekryterar..." → resona.jpg. Är avsändaren oklar, skriv: ej-angivet.jpg
-[BILDTEXT] En kort bildtext som beskriver bilden (1 mening, inkludera gärna namn och titel på eventuell person samt Foto: om fotograf är känd)
+[BILD] HO/DM: första ordet i bolagsnamnet, lowercase, med .jpg (t.ex. volvo.jpg). LP: den intervjuades för- och efternamn ihop, lowercase, utan å/ä/ö, med .jpg (t.ex. annaandersson.jpg). Saknas namnet: ej-angivet.jpg
+[BILDTEXT] HO/DM: en kort bildtext (1 mening, gärna namn och titel samt Foto: om fotograf är känd). LP: Förnamn Efternamn (parti), titel i Kommun.
 [SKRIBENT] Förnamn Efternamn
 [KATEGORI] Se kategorilista nedan
 [FOKUSKW] fokusord för SEO (2–4 ord, t.ex. personens namn + ämne)

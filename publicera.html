@@ -237,6 +237,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:10
     <strong>Taggar (DR – Tre snabba):</strong><br>
     <code>[RUBRIK]</code> <code>[NAMN]</code> <code>[TITEL]</code> <code>[BOLAG]</code> <code>[RAPPORT_ID]</code> <code>[BILD]</code> <code>[BILDTEXT]</code><br>
     <code>[FRAGA_1]</code> <code>[SVAR_1]</code> <code>[FRAGA_2]</code> <code>[SVAR_2]</code> <code>[FRAGA_3]</code> <code>[SVAR_3]</code><br>
+    <strong>Lokalpolitiker (valfritt):</strong> <code>[POLITIKER]</code> Namn, Kommun <code>[KOMMUN]</code> <code>[PARTI]</code> <code>[REGION]</code> <code>[AMNE]</code> – flera skiljs med <code>;</code>. Kommun, parti och region hämtas från politikern om de utelämnas.<br>
     <strong>Kontaktperson (alla format):</strong> <code>[KONTAKT]</code> klistra in kontaktuppgifterna från pressmeddelandet (namn, roll, telefon, mejl). Flera kontakter: lämna en tom rad emellan. Alla artiklar läggs in i Redaktion + leads.<br>
     <strong>Flera artiklar:</strong> separera med <code>---</code> på egen rad
   </div>
@@ -536,7 +537,7 @@ function renderFileList() {
 }
 
 function parseTagged(raw) {
-  const tags = ['RUBRIK','INGRESS','BRODTEXT','UTDRAG','BILD','BILDTEXT','BILDBESKRIVNING','BILD_ALT','BILD_TITLE','SKRIBENT','KATEGORI','FOKUSKW','META','OG_RUBRIK','OG_BESKRIVNING','NAMN','TITEL','BOLAG','RAPPORT_ID','FRAGA_1','FRAGA_2','FRAGA_3','SVAR_1','SVAR_2','SVAR_3','KONTAKT','TAGGAR','OKAND'];
+  const tags = ['RUBRIK','INGRESS','BRODTEXT','UTDRAG','BILD','BILDTEXT','BILDBESKRIVNING','BILD_ALT','BILD_TITLE','SKRIBENT','KATEGORI','FOKUSKW','META','OG_RUBRIK','OG_BESKRIVNING','NAMN','TITEL','BOLAG','RAPPORT_ID','FRAGA_1','FRAGA_2','FRAGA_3','SVAR_1','SVAR_2','SVAR_3','KONTAKT','POLITIKER','KOMMUN','REGION','PARTI','AMNE','TAGGAR','OKAND'];
   // Fält som får ha flera stycken. Alla andra är en rad/ett stycke och kapas vid första tomma rad,
   // så att t.ex. kontaktuppgifter eller taggar utan rätt tagg inte hamnar i SoMe-beskrivningen.
   const FLERA_STYCKEN = ['BRODTEXT','KONTAKT','SVAR_1','SVAR_2','SVAR_3'];
@@ -594,6 +595,13 @@ function onParse() {
       {l:'Fokuskw', v:a.FOKUSKW},
       {l:'Meta', v:a.META},
     ];
+    if (sajt.startsWith('lp')) {
+      fields.splice(4, 1,
+        {l:'Politiker', v:a.POLITIKER},
+        {l:'Kommun', v:a.KOMMUN || (a.POLITIKER ? 'från politikern' : null)},
+        {l:'Parti', v:a.PARTI || (a.POLITIKER ? 'från politikern' : null)},
+        {l:'Ämne', v:a.AMNE});
+    }
     return `<div class="art-card">
       <div class="art-card-header">
         <span><span class="art-num">Artikel ${i+1}</span> &nbsp; ${a.RUBRIK ? a.RUBRIK.substring(0,60) : '(ingen rubrik)'}</span>
@@ -661,6 +669,12 @@ function setCard(id, state, title, body) {
   header.className = `prog-header ${state}`;
   header.innerHTML = title;
   if (body !== undefined) bodyEl.innerHTML = body;
+}
+
+// Lokalpolitiker: flera värden skiljs med semikolon eller ny rad
+function lpMarkning(a){
+  const lista = v => String(v || '').split(/[;\n]/).map(x => x.trim()).filter(x => x && !/\[SAKNAS\]/i.test(x));
+  return { politiker: lista(a.POLITIKER), kommun: lista(a.KOMMUN), region: lista(a.REGION), parti: lista(a.PARTI), amne: lista(a.AMNE) };
 }
 
 async function publishOne(article, site, index, skribentOverride) {
@@ -731,6 +745,7 @@ async function publishOne(article, site, index, skribentOverride) {
       sajt: s.cred, endpoint: s.endpoint, lpFormat: s.lpFormat || '',
       post, bild,
       bolag: site === 'dr3' ? (article.BOLAG || '') : '',
+      lp: s.cred === 'lp' ? lpMarkning(article) : null,
       redaktion: redaktionRad(article, site, skribentNamn, kontakter),
     }),
     redirect: 'follow',

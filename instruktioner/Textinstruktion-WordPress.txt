@@ -121,6 +121,25 @@ Regler för DR – Tre snabba:
 
 
 ============================
+MÄRKNING – LOKALPOLITIKER (LP)
+============================
+
+Lägg till dessa taggar sist i alla LP-texter (Reportage, Tre snabba, Debatt, Krönika):
+
+[POLITIKER] Förnamn Efternamn, Kommun
+[AMNE] Ett eller två ämnen från listan nedan
+
+- [POLITIKER]: alla politiker som texten handlar om, intervjuar eller som skrivit den. Skriv alltid kommunen (eller regionen) efter kommatecknet. Flera politiker skiljs med semikolon: "Anna Andersson, Karlstad; Per Berg, Karlstad".
+- Kommun, parti och region hämtas automatiskt från politikern. Skriv bara [KOMMUN], [PARTI] eller [REGION] om texten gäller en kommun, ett parti eller en region utan att en viss politiker är med.
+- Saknas namn eller kommun i underlaget: skriv [SAKNAS], gissa aldrig.
+- Ämnen (välj bland dessa, stavade exakt): Äldreomsorg, Bostäder, Budget & skatt, Bygg & planering, Demokrati & förvaltning, Energi, Förskola, Kollektivtrafik, Kultur & fritid, Miljö & klimat, Näringsliv, Skola, Socialtjänst, Trafik, Trygghet, Vård
+
+Exempel:
+[POLITIKER] Anna Andersson, Karlstad
+[AMNE] Äldreomsorg; Vård
+
+
+============================
 KATEGORIER – HÅLLBAR OMSTÄLLNING (HO)
 ============================
 

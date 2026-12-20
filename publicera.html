@@ -505,6 +505,7 @@ function filandelse(fil) {
 function onSkribent() {
   const val = document.querySelector('input[name=skribent]:checked')?.value;
   document.getElementById('skribAnnanFalt').style.display = (val === 'annan') ? 'block' : 'none';
+  onParse();
 }
 
 function getSkribent() {
@@ -617,9 +618,11 @@ function onParse() {
 }
 
 // Fält där AI:n har skrivit [SAKNAS] (uppgift som saknades i underlaget)
-const FALTNAMN = {RUBRIK:'Rubrik',INGRESS:'Ingress',BRODTEXT:'Brödtext',UTDRAG:'Utdrag',BILD:'Bild',BILDTEXT:'Bildtext',SKRIBENT:'Skribent',META:'Meta',OG_RUBRIK:'OG-rubrik',OG_BESKRIVNING:'OG-beskrivning',NAMN:'Namn',TITEL:'Titel',BOLAG:'Bolag'};
+const FALTNAMN = {RUBRIK:'Rubrik',INGRESS:'Ingress',BRODTEXT:'Brödtext',UTDRAG:'Utdrag',BILD:'Bild',BILDTEXT:'Bildtext',SKRIBENT:'Skribent',META:'Meta',OG_RUBRIK:'OG-rubrik',OG_BESKRIVNING:'OG-beskrivning',NAMN:'Namn',TITEL:'Titel',BOLAG:'Bolag',POLITIKER:'Politiker',KOMMUN:'Kommun',PARTI:'Parti',REGION:'Region',AMNE:'Ämne',FOKUSKW:'Fokusord',KONTAKT:'Kontakt'};
 function harSaknas(a){
-  return Object.keys(a).filter(k => /\[SAKNAS\]/i.test(a[k])).map(k => FALTNAMN[k] || k).join(', ');
+  // Skribent räknas inte om den är vald med knapparna i verktyget
+  const vald = getSkribent();
+  return Object.keys(a).filter(k => /\[SAKNAS\]/i.test(a[k]) && !(k === 'SKRIBENT' && vald)).map(k => FALTNAMN[k] || k).join(', ');
 }
 
 function buildHtml(brodtext) {

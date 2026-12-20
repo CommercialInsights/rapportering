@@ -492,7 +492,8 @@ function normFilename(name) {
 }
 // Bilder matchas på namnet utan filändelse, så att svensk.webp eller svensk.png hittas av [BILD] svensk.jpg
 function bildNyckel(name) {
-  return normFilename(name).replace(/\.(jpe?g|png|webp|gif|avif|heic|heif)$/, '');
+  // Mellanslag, bindestreck och understreck ignoreras: stefan-jonsson.jpg = Stefan Jonsson.png = stefanjonsson.webp
+  return normFilename(name).replace(/\.(jpe?g|png|webp|gif|avif|heic|heif)$/, '').replace(/[-_]/g, '');
 }
 function filandelse(fil) {
   const m = (fil.name || '').toLowerCase().match(/\.([a-z0-9]+)$/);

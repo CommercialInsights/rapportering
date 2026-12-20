@@ -602,9 +602,16 @@ function onParse() {
       <div class="art-card-body">
         ${fields.map(f=>`<div class="pfield"><div class="plabel">${f.l}</div><div class="pval${f.v?'':' missing'}">${f.v||'saknas'}</div></div>`).join('')}
         ${kontaktHtml(parseKontakter(a.KONTAKT))}
+        ${harSaknas(a) ? '<div class="kontakt-box" style="border-color:var(--red);color:var(--red)"><strong>⚠ [SAKNAS] i texten:</strong> ' + esc(harSaknas(a)) + '. Fyll i innan du publicerar.</div>' : ''}
       </div>
     </div>`;
   }).join('');
+}
+
+// Fält där AI:n har skrivit [SAKNAS] (uppgift som saknades i underlaget)
+const FALTNAMN = {RUBRIK:'Rubrik',INGRESS:'Ingress',BRODTEXT:'Brödtext',UTDRAG:'Utdrag',BILD:'Bild',BILDTEXT:'Bildtext',SKRIBENT:'Skribent',META:'Meta',OG_RUBRIK:'OG-rubrik',OG_BESKRIVNING:'OG-beskrivning',NAMN:'Namn',TITEL:'Titel',BOLAG:'Bolag'};
+function harSaknas(a){
+  return Object.keys(a).filter(k => /\[SAKNAS\]/i.test(a[k])).map(k => FALTNAMN[k] || k).join(', ');
 }
 
 function buildHtml(brodtext) {
@@ -751,6 +758,8 @@ async function publishAll() {
   if (!sajt) { document.getElementById('err-sajt').style.display='block'; return; }
   if (!articles.length) { document.getElementById('err-text').style.display='block'; return; }
   const skribent = getSkribent();
+  const saknas = articles.map((a,i) => harSaknas(a) ? 'Artikel ' + (i+1) + ': ' + harSaknas(a) : '').filter(Boolean);
+  if (saknas.length && !confirm('[SAKNAS] står kvar i:\n' + saknas.join('\n') + '\n\nPublicera ändå som utkast?')) return;
 
   const s = SITES[sajt];
   const btn = document.getElementById('publishBtn');

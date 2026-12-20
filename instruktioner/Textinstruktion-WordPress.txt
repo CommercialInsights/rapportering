@@ -70,7 +70,7 @@ Skriv svaret här.
 
 Skriv svaret här.
 
-[BILD] HO/DM: första ordet i bolagsnamnet, lowercase, med .jpg (t.ex. volvo.jpg). LP: den intervjuades för- och efternamn ihop, lowercase, utan å/ä/ö, med .jpg (t.ex. annaandersson.jpg). Saknas namnet: ej-angivet.jpg
+[BILD] HO/DM: första ordet i bolagsnamnet, lowercase, med .jpg (t.ex. volvo.jpg). LP: se BILD PÅ LOKALPOLITIKER nedan.
 [BILDTEXT] HO/DM: en kort bildtext (1 mening, gärna namn och titel samt Foto: om fotograf är känd). LP: Förnamn Efternamn (parti), titel i Kommun.
 [SKRIBENT] Förnamn Efternamn
 [KATEGORI] Se kategorilista nedan
@@ -123,6 +123,9 @@ Regler för DR – Tre snabba:
 ============================
 MÄRKNING – LOKALPOLITIKER (LP)
 ============================
+
+BILD PÅ LOKALPOLITIKER (alla format):
+[BILD] är alltid huvudpersonens för- och efternamn ihop, lowercase, utan å/ä/ö och mellanslag, med .jpg. Exempel: "Anna Andersson" → annaandersson.jpg, "Åsa Öberg" → asaoberg.jpg. Använd aldrig bolagsnamn eller ej-angivet.jpg för LP. Saknas namnet: skriv [BILD] [SAKNAS].jpg
 
 Lägg till dessa taggar sist i alla LP-texter (Reportage, Tre snabba, Debatt, Krönika):
 

@@ -11,6 +11,7 @@
   --bg:#F7F6F2;--surface:#FFFFFF;--border:#E2DED7;--ink:#1C1B18;--ink-soft:#6B6860;--ink-faint:#A8A59E;
   --dm:#1a3a5c;--dm-light:#E6EFF8;--ho:#2E5D4B;--ho-light:#E5F0EC;
   --dr:#8B1A1A;--dr-light:#F8EDED;
+  --lp:#1A1A1A;--lp-light:#FFF6CC;
   --red:#B53A2F;--red-light:#FAEAE9;--green:#2E5D4B;--green-light:#E5F0EC;
   --yellow:#9A6F00;--yellow-light:#FEF7E0;
   --sans:'DM Sans',system-ui,sans-serif;
@@ -48,6 +49,8 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:10
 .sajt-opt input[value=horep]:checked + label .dot{background:var(--ho)}
 .sajt-opt input[value=dr3]:checked + label{border-color:var(--dr);background:var(--dr-light);color:var(--dr)}
 .sajt-opt input[value=dr3]:checked + label .dot{background:var(--dr)}
+.sajt-opt input[value^=lp]:checked + label{border-color:var(--lp);background:var(--lp-light);color:var(--lp)}
+.sajt-opt input[value^=lp]:checked + label .dot{background:#E8B400}
 
 /* Skribent */
 .skribent-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -178,6 +181,22 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:10
       <div class="sajt-opt">
         <input type="radio" name="sajt" id="sajtDR3" value="dr3" onchange="onParse()">
         <label for="sajtDR3"><span class="dot"></span>DR – Tre snabba</label>
+      </div>
+      <div class="sajt-opt">
+        <input type="radio" name="sajt" id="sajtLPrep" value="lprep" onchange="onParse()">
+        <label for="sajtLPrep"><span class="dot"></span>LP – Reportage</label>
+      </div>
+      <div class="sajt-opt">
+        <input type="radio" name="sajt" id="sajtLP3" value="lp3" onchange="onParse()">
+        <label for="sajtLP3"><span class="dot"></span>LP – Tre snabba</label>
+      </div>
+      <div class="sajt-opt">
+        <input type="radio" name="sajt" id="sajtLPdeb" value="lpdeb" onchange="onParse()">
+        <label for="sajtLPdeb"><span class="dot"></span>LP – Debatt</label>
+      </div>
+      <div class="sajt-opt">
+        <input type="radio" name="sajt" id="sajtLPkron" value="lpkron" onchange="onParse()">
+        <label for="sajtLPkron"><span class="dot"></span>LP – Krönika</label>
       </div>
     </div>
     <div class="err-msg" id="err-sajt">Välj sajt</div>
@@ -343,6 +362,34 @@ const SITES = {
     label:'DR – Tre snabba',
     editBase:'https://dagensrapport.se/wp-admin/post.php?action=edit&post=',
   },
+  lprep:{
+    cred:'lp', pub:'LP', format:'Reportage', lpFormat:'Reportage',
+    endpoint:'lp',
+    authors: {},
+    label:'LP – Reportage',
+    editBase:'https://lokalpolitiker.se/wp-admin/post.php?action=edit&post=',
+  },
+  lp3:{
+    cred:'lp', pub:'LP', format:'Tre snabba', lpFormat:'Tre snabba',
+    endpoint:'lp',
+    authors: {},
+    label:'LP – Tre snabba',
+    editBase:'https://lokalpolitiker.se/wp-admin/post.php?action=edit&post=',
+  },
+  lpdeb:{
+    cred:'lp', pub:'LP', format:'Annat', lpFormat:'Debatt',
+    endpoint:'lp',
+    authors: {},
+    label:'LP – Debatt',
+    editBase:'https://lokalpolitiker.se/wp-admin/post.php?action=edit&post=',
+  },
+  lpkron:{
+    cred:'lp', pub:'LP', format:'Annat', lpFormat:'Krönika',
+    endpoint:'lp',
+    authors: {},
+    label:'LP – Krönika',
+    editBase:'https://lokalpolitiker.se/wp-admin/post.php?action=edit&post=',
+  },
 };
 
 let uploadedFiles = {};
@@ -407,7 +454,7 @@ function filTillBase64(fil){
 
 /* ---------- Färdig text till kontaktpersonen ---------- */
 const MEJLMALL = 'Hej {fornamn}!\n\nVi har skrivit en nyhetsartikel på vår sajt {publikation} utifrån ert pressmeddelande. Ni hittar texten via länken: {url}\n\nDela gärna vidare i era kanaler, och uppmärksamma oss gärna om det är något som inte ser helt korrekt ut.\n\nMed vänliga hälsningar\n{avsandare}\n\nPS. Vi är alltid öppna för krönikor eller andra intressanta nyheter som är relevanta för våra kanaler.';
-const PUBNAMN = { HO:'Hållbar Omställning', DM:'Dagens Medarbetare', DR:'Dagens Rapport' };
+const PUBNAMN = { HO:'Hållbar Omställning', DM:'Dagens Medarbetare', DR:'Dagens Rapport', LP:'Lokalpolitiker.se' };
 // Signaturer i mejlet till kontaktpersonen (skribent i gemener → signatur). Saknas skribenten används bara namnet.
 const SIGNATURER = {
   'johan svedberg': 'Johan Svedberg\nRedaktör | skribent\ndagensmedarbetare.se | hallbaromstallning.se | dagensrapport.se\nMejl: johan.svedberg@dagensmedarbetare.se\nMobil: +46 705 117 177',
@@ -589,7 +636,7 @@ function buildHtmlTreSnabba(brodtext, site) {
   lines.forEach(line => {
     if (/^Fråga\s*\d+/i.test(line) || /^\d+[.)]\s+.*\?["”»]?\s*$/.test(line)) {
       // DM och HO: "Fråga 1:" skrivs som "1."
-      const q = (site === 'dm3' || site === 'ho3') ? line.replace(/^Fråga\s*(\d+)\s*[:.–-]?\s*/i, '$1. ') : line;
+      const q = (site === 'dm3' || site === 'ho3' || site === 'lp3') ? line.replace(/^Fråga\s*(\d+)\s*[:.–-]?\s*/i, '$1. ') : line;
       html += `<p><strong>${q}</strong></p>\n`;
     } else {
       // Strippa "Svar:" eller "Svar: " i början
@@ -615,7 +662,7 @@ async function publishOne(article, site, index, skribentOverride) {
 
   const skribentNamn = skribentOverride || article.SKRIBENT || '';
   const authorId = s.authors[skribentNamn.toLowerCase()] ?? null;
-  const isTreSnabba = site === 'ho3' || site === 'dm3' || site === 'dr3';
+  const isTreSnabba = site === 'ho3' || site === 'dm3' || site === 'dr3' || site === 'lp3';
   const content = isTreSnabba ? buildHtmlTreSnabba(article.BRODTEXT, site) : buildHtml(article.BRODTEXT);
   // DM Tre snabba: rubrik ska börja med "...med " inte "Tre snabba med "
   let title = article.RUBRIK || '';
@@ -673,7 +720,7 @@ async function publishOne(article, site, index, skribentOverride) {
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({
       action: 'publicera', kod,
-      sajt: s.cred, endpoint: s.endpoint,
+      sajt: s.cred, endpoint: s.endpoint, lpFormat: s.lpFormat || '',
       post, bild,
       bolag: site === 'dr3' ? (article.BOLAG || '') : '',
       redaktion: redaktionRad(article, site, skribentNamn, kontakter),
